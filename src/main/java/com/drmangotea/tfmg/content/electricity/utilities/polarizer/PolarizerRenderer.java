@@ -26,12 +26,12 @@ public class PolarizerRenderer extends SafeBlockEntityRenderer<PolarizerBlockEnt
 	@Override
 	protected void renderSafe(PolarizerBlockEntity be, float partialTicks, PoseStack ms, MultiBufferSource buffer, int light, int overlay) {
 		BlockState blockState = be.getBlockState();
+		Direction facing = blockState.getValue(FACING);
+		float rot = facing.toYRot();
 		VertexConsumer vb = buffer.getBuffer(RenderType.solid());
 		CachedBuffers.partial(TFMGPartialModels.POLARIZER_DIAL, blockState)
 				.center()
-				.rotateYDegrees(blockState.getValue(FACING).getAxis() == Direction.Axis.Z
-						? Math.abs(blockState.getValue(FACING).toYRot() - 180)
-						: blockState.getValue(FACING).toYRot())
+				.rotateYDegrees(facing.getAxis() == Direction.Axis.Z ? Math.abs(rot - 180) : rot)
 				.translateY(-0.025f)
 				.rotateZDegrees(be.angle.getValue(partialTicks))
 				.translateX(0.05f)

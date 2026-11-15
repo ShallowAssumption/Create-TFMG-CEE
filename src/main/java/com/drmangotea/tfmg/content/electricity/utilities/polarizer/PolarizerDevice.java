@@ -8,6 +8,7 @@ import com.george_vi.electroenergetics.simulation.SimulationResults;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.Level;
 
+//TODO: Implement capacitors
 public class PolarizerDevice extends SimpleElectricalDevice {
 	public PolarizerBlockEntity be;
 	public double resistance;
