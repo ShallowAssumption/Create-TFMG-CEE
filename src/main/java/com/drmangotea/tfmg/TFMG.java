@@ -62,7 +62,8 @@ public class TFMG {
         TFMGEngineUpgrades.init();
         TFMGCableTypes.init();
         TFMGEngineTypes.init();
-        //TFMGDisplaySources.init();
+        TFMGDisplaySources.init();
+		TFMGDisplayTargets.init();
         TFMGCreativeTabs.register(modEventBus);
         TFMGBlocks.init();
         TFMGPipes.init();

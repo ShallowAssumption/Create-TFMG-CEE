@@ -138,6 +138,8 @@ import static com.drmangotea.tfmg.TFMG.REGISTRATE;
 import static com.drmangotea.tfmg.base.TFMGBuilderTransformers.*;
 import static com.drmangotea.tfmg.content.electricity.lights.LightBulbBlock.LIGHT;
 import static com.drmangotea.tfmg.registry.TFMGTags.Items;
+import static com.simibubi.create.api.behaviour.display.DisplaySource.displaySource;
+import static com.simibubi.create.api.behaviour.display.DisplayTarget.displayTarget;
 import static com.simibubi.create.api.behaviour.movement.MovementBehaviour.movementBehaviour;
 import static com.simibubi.create.api.contraption.storage.fluid.MountedFluidStorageType.mountedFluidStorage;
 import static com.simibubi.create.foundation.data.BlockStateGen.axisBlock;
@@ -189,7 +191,7 @@ public class TFMGBlocks {
             .item()
             .transform(customItemModel())
             .register();
-    public static final BlockEntry<LargeEngineBlock> LARGE_ENGINE = REGISTRATE.block("large_engine", LargeEngineBlock::new)
+    public static final BlockEntry<LargeEngineBlock> LARGE_ENGINE = REGISTRATE.block("large_engine", p -> new LargeEngineBlock(p, TFMGTags.EngineFuel.LARGE_ENGINE.tag))
             .initialProperties(SharedProperties::softMetal)
             .properties(p -> p.sound(SoundType.NETHERITE_BLOCK).requiresCorrectToolForDrops())
             .properties(BlockBehaviour.Properties::noOcclusion)
@@ -198,7 +200,7 @@ public class TFMGBlocks {
             .blockstate((c, p) -> p.directionalBlock(c.get(), AssetLookup.partialBaseModel(c, p)))
             .item().transform(customItemModel())
             .register();
-    public static final BlockEntry<LargeEngineBlock> SIMPLE_LARGE_ENGINE = REGISTRATE.block("simple_large_engine", LargeEngineBlock::new)
+    public static final BlockEntry<LargeEngineBlock> SIMPLE_LARGE_ENGINE = REGISTRATE.block("simple_large_engine", p -> new LargeEngineBlock(p, TFMGTags.EngineFuel.SIMPLE_LARGE_ENGINE.tag))
             .initialProperties(SharedProperties::softMetal)
             .properties(p -> p.sound(SoundType.NETHERITE_BLOCK).requiresCorrectToolForDrops())
             .properties(BlockBehaviour.Properties::noOcclusion)
@@ -1023,9 +1025,11 @@ public class TFMGBlocks {
                     .initialProperties(SharedProperties::softMetal)
                     .transform(pickaxeOnly())
                     .onRegister(connectedTextures(SegmentedDisplayCTBehavior::new))
+					.onRegister(casingConnectivity((b,cc) -> cc.makeCasing(b, TFMGSpriteShifts.HEAVY_MACHINERY_CASING)))
                     .blockstate(BlockStateGen.horizontalBlockProvider(true))
-                    .item()
-                    .transform(customItemModel())
+					.transform(displaySource(TFMGDisplaySources.SEGMENTED_DISPLAY))
+					.transform(displayTarget(TFMGDisplayTargets.SEGMENTED_DISPLAY))
+                    .item().transform(customItemModel())
                     .register();
 	
 
@@ -1160,10 +1164,7 @@ public class TFMGBlocks {
 
     public static final BlockEntry<Block> ALUMINUM_BLOCK = REGISTRATE.block("aluminum_block", Block::new)
             .initialProperties(SharedProperties::softMetal)
-
             .properties(BlockBehaviour.Properties::requiresCorrectToolForDrops)
-            .onRegister(connectedTextures(() -> new EncasedCTBehaviour(TFMGSpriteShifts.CAST_IRON_BLOCK)))
-            .onRegister(casingConnectivity((block, cc) -> cc.makeCasing(block, TFMGSpriteShifts.CAST_IRON_BLOCK)))
             .transform(pickaxeOnly())
             .blockstate(simpleCubeAll("aluminum_block"))
             .tag(BlockTags.NEEDS_IRON_TOOL)
@@ -1535,7 +1536,6 @@ public class TFMGBlocks {
                             .requires(Items.CAUTION_BLOCKS.tag)
                             .unlockedBy("has_caution_block", RegistrateRecipeProvider.has(Items.CAUTION_BLOCKS.tag))
 							.save(p.withConditions(conditions), TFMG.asResource("crafting/materials/" + c.getName() + "_from_other_caution_block"));
-                    //TFMGUtils.conditionalCrafting(p, , builder, conditions);
                 })
                 .item()
                 .tag(Items.CAUTION_BLOCKS.tag)
