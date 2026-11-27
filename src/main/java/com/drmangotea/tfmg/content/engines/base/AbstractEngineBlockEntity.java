@@ -1,3 +1,10 @@
+/*
+ * Copyright (c) 2026 Metallurgists of Create
+ *
+ * Code is licensed under the MIT NON-AI License. Assets under src/main/resources/assets/ are All Rights Reserved.
+ * Full license: https://metallurgists.dev/about-us/licence
+ */
+
 package com.drmangotea.tfmg.content.engines.base;
 
 import com.drmangotea.tfmg.config.TFMGConfigs;
@@ -143,9 +150,8 @@ public abstract class AbstractEngineBlockEntity extends GeneratingKineticBlockEn
         } else drainFuel = true;
     }
 
-	//TODO: Make this more configurable
-    public void manageFuelAndExhaust() {
-        exhaustTank.forceFill(new FluidStack(exhaustFluid(), Math.min(300, getFuelConsumption())), IFluidHandler.FluidAction.EXECUTE);
+	public void manageFuelAndExhaust() {
+        exhaustTank.forceFill(new FluidStack(exhaustFluid(), getFuelConsumption()), IFluidHandler.FluidAction.EXECUTE);
         fuelTank.forceDrain(getFuelConsumption(), IFluidHandler.FluidAction.EXECUTE);
         if (fuelTank.isEmpty())
             updateRotation();

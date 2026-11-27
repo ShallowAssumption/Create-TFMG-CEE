@@ -1,3 +1,10 @@
+/*
+ * Copyright (c) 2026 Metallurgists of Create
+ *
+ * Code is licensed under the MIT NON-AI License. Assets under src/main/resources/assets/ are All Rights Reserved.
+ * Full license: https://metallurgists.dev/about-us/licence
+ */
+
 package com.drmangotea.tfmg.registry;
 
 import com.drmangotea.tfmg.TFMG;
@@ -1025,7 +1032,10 @@ public class TFMGBlocks {
                     .initialProperties(SharedProperties::softMetal)
                     .transform(pickaxeOnly())
                     .onRegister(connectedTextures(SegmentedDisplayCTBehavior::new))
-					.onRegister(casingConnectivity((b,cc) -> cc.makeCasing(b, TFMGSpriteShifts.HEAVY_MACHINERY_CASING)))
+					.onRegister(casingConnectivity((b,cc) -> cc.make(
+						b, TFMGSpriteShifts.HEAVY_MACHINERY_CASING,
+						(s, f) -> s.getValue(SegmentedDisplayBlock.FACING) != f
+					)))
                     .blockstate(BlockStateGen.horizontalBlockProvider(true))
 					.transform(displaySource(TFMGDisplaySources.SEGMENTED_DISPLAY))
 					.transform(displayTarget(TFMGDisplayTargets.SEGMENTED_DISPLAY))
