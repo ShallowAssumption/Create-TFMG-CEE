@@ -25,5 +25,11 @@ Dev builds can be found on the CEE github page. If you don't want to use preview
 CPG has compatiblity with regular TFMG-CE. The current implementation of TFMG-CEE does not maintain that compatibility, but that compatibility may return at a later date.
 
 ## Building from Source
+
+>[!WARNING]
+> TFMG Assets are copyrighted, and only hosted here with permission.
+> 
+> Further redistribution without permission is strictly prohibited.
+
 Since this addon is developed in anticipation of version 1.2.0 of CEE, it compiles based on a local file rather than a maven.
 The path it looks for is `../jars/electroenergetics-${cee_version}.jar`, which to be clear is a folder called `jars` outside of the project folder. Either replicate that setup, or change the path in the `build.gradle`.
