@@ -7,27 +7,17 @@
 
 package com.drmangotea.tfmg.content.electricity.network.large_switch;
 
-import com.drmangotea.tfmg.content.electricity.base.IElectric;
-import com.drmangotea.tfmg.content.electricity.base.KineticElectricBlockEntity;
-import com.drmangotea.tfmg.content.electricity.base.UpdateInFrontPacket;
+import com.simibubi.create.content.kinetics.base.KineticBlockEntity;
 import net.createmod.catnip.animation.LerpedFloat;
-import net.createmod.catnip.platform.CatnipServices;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.Direction;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
-import net.minecraft.network.chat.Component;
-import net.minecraft.server.level.ServerLevel;
-import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 
-import java.util.List;
-
 import static com.drmangotea.tfmg.content.electricity.network.large_switch.LargeSwitchBlock.IS_MAIN_PART;
-import static com.simibubi.create.content.kinetics.base.HorizontalKineticBlock.HORIZONTAL_FACING;
 
-public class LargeSwitchBlockEntity extends KineticElectricBlockEntity {
+public class LargeSwitchBlockEntity extends KineticBlockEntity {
     public boolean updateInFront = false;
 
     public boolean closed = false;
@@ -43,27 +33,7 @@ public class LargeSwitchBlockEntity extends KineticElectricBlockEntity {
         visualAngle.setValue(90);
     }
 
-
-    public int voltageGeneration() {
-        if (isMainPart)
-            return 0;
-
-        int voltageGeneration = 0;
-        if (getLevelAccessor().getBlockEntity(getBlockPos().relative(getBlockState().getValue(HORIZONTAL_FACING).getOpposite())) instanceof LargeSwitchBlockEntity be)
-            if (be.getData().getId() != getData().getId())
-                if (be.getData().getVoltage() != 0)
-                    if (be.closed) {
-                        voltageGeneration = Math.max(voltageGeneration, be.data.getVoltage());
-                        getData().getsOutsidePower = true;
-                    }
-
-        if (voltageGeneration == 0)
-            getData().getsOutsidePower = false;
-
-        return voltageGeneration;
-    }
-
-    @Override
+    /*@Override
     public int getMaxCurrent() {
         return 1000;
     }
@@ -71,7 +41,7 @@ public class LargeSwitchBlockEntity extends KineticElectricBlockEntity {
     @Override
     public int getMaxVoltage() {
         return 100000;
-    }
+    }*/
 
     @Override
     protected void read(CompoundTag compound, HolderLookup.Provider registries, boolean clientPacket) {
@@ -87,24 +57,7 @@ public class LargeSwitchBlockEntity extends KineticElectricBlockEntity {
         compound.putBoolean("Closed",closed);
     }
 
-    @Override
-    public void lazyTick() {
-        super.lazyTick();
-        if(data.notEnoughPower&&!getBlockState().getValue(IS_MAIN_PART))
-            if(level != null && level.getBlockEntity(getBlockPos().relative(getBlockState().getValue(HORIZONTAL_FACING).getOpposite()))instanceof LargeSwitchBlockEntity be)
-                be.onPlaced();
-    }
-
-    public IElectric getControlledBlock() {
-        if (level == null) return null;
-        Direction facing = getBlockState().getValue(HORIZONTAL_FACING);
-        if(level.getBlockEntity(getBlockPos().relative(facing))instanceof LargeSwitchBlockEntity be){
-            return be;
-        }
-        return null;
-    }
-
-    @Override
+    /*@Override
     public float resistance() {
         if (!isMainPart)
             return 0;
@@ -121,54 +74,7 @@ public class LargeSwitchBlockEntity extends KineticElectricBlockEntity {
                 return Math.max(be.getNetworkResistance()*count, 0);
         }
         return 0;
-    }
-
-    @Override
-    public void onNetworkChanged(int oldVoltage, float oldPower) {
-        super.onNetworkChanged(oldVoltage, oldPower);
-
-        if (oldVoltage != getData().getVoltage() || oldPower != getPowerUsage()) {
-            updateInFront = true;
-        }
-        sendStuff();
-        setChanged();
-    }
-
-    public float powerGeneration() {
-        if (isMainPart)
-            return 0;
-
-        if(level != null && level.getBlockEntity(getBlockPos().relative(getBlockState().getValue(HORIZONTAL_FACING).getOpposite())) instanceof LargeSwitchBlockEntity be&&be.data.notEnoughPower)
-            return 0;
-
-        int powerGeneration = 0;
-
-        if (getLevelAccessor().getBlockEntity(getBlockPos().relative(getBlockState().getValue(HORIZONTAL_FACING).getOpposite())) instanceof LargeSwitchBlockEntity be)
-            if (be.getData().getId() != getData().getId())
-                if (be.getData().getVoltage() != 0)
-                    if (be.closed) {
-                        powerGeneration = 100000;
-                        getData().getsOutsidePower = true;
-                    }
-
-        if (powerGeneration == 0)
-            getData().getsOutsidePower = false;
-
-        return powerGeneration;
-    }
-
-    public void updateInFront() {
-
-        if (level instanceof ServerLevel serverLevel)
-            CatnipServices.NETWORK.sendToClientsTrackingChunk(serverLevel, new ChunkPos(worldPosition), new UpdateInFrontPacket(getBlockPos()));
-        Direction facing = getBlockState().getValue(HORIZONTAL_FACING);
-        if (level != null && level.getBlockEntity(getBlockPos().relative(facing)) instanceof IElectric be && be.getData().getId() != data.getId()) {
-            be.updateNextTick();
-
-        }
-        sendStuff();
-        setChanged();
-    }
+    }*/
 
 
     @Override
@@ -179,6 +85,7 @@ public class LargeSwitchBlockEntity extends KineticElectricBlockEntity {
             visualAngle.chase(angle / 10d, 1d, LerpedFloat.Chaser.EXP);
             visualAngle.tickChaser();
         }
+		/*
         if(updateInFront) {
             updateInFront();
             updateInFront = false;
@@ -209,30 +116,11 @@ public class LargeSwitchBlockEntity extends KineticElectricBlockEntity {
 
         if (oldValue != closed)
             updateInFront();
+		*/
 
-
-
-
-    }
-
-    @Override
-    public boolean makeMultimeterTooltip(List<Component> tooltip, boolean isPlayerSneaking) {
-        super.makeMultimeterTooltip(tooltip, isPlayerSneaking);
-
-
-
-        return true;
     }
 
     public float getArmSpeed() {
         return Math.abs(getSpeed()) * 0.3f;
-    }
-
-
-    @Override
-    public boolean hasElectricitySlot(Direction direction) {
-
-        return (direction == getBlockState().getValue(HORIZONTAL_FACING).getOpposite() && getBlockState().getValue(IS_MAIN_PART)) || (direction == getBlockState().getValue(HORIZONTAL_FACING) && !getBlockState().getValue(IS_MAIN_PART));
-
     }
 }

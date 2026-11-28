@@ -8,8 +8,8 @@
 package com.drmangotea.tfmg.content.electricity.lights;
 
 import com.drmangotea.tfmg.base.annotation.NothingNullByDefault;
-import com.drmangotea.tfmg.content.electricity.cee_base.TFMGNodeConfigurations;
-import com.drmangotea.tfmg.content.electricity.cee_base.blocks.WallMountDeviceBlock;
+import com.drmangotea.tfmg.content.electricity.base.TFMGNodeConfigurations;
+import com.drmangotea.tfmg.content.electricity.base.blocks.WallMountDeviceBlock;
 import com.drmangotea.tfmg.registry.TFMGSimulatedDevices;
 import com.george_vi.electroenergetics.devices.device.SimulatedDeviceType;
 import com.simibubi.create.foundation.block.IBE;

@@ -1,6 +1,5 @@
-package com.drmangotea.tfmg.content.electricity.cee_base;
+package com.drmangotea.tfmg.content.electricity.base;
 
-import com.drmangotea.tfmg.content.electricity.base.IHaveMultimeterInformation;
 import com.simibubi.create.foundation.blockEntity.SmartBlockEntity;
 import com.simibubi.create.foundation.blockEntity.behaviour.BlockEntityBehaviour;
 import net.minecraft.core.BlockPos;

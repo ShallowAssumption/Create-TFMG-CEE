@@ -80,14 +80,6 @@ public class NeonTubeBlock extends PipeBlock implements IBE<NeonTubeBlockEntity>
 			case SOUTH -> level.setBlockAndUpdate(pos, state.setValue(SOUTH,!state.getValue(SOUTH)));
 		}
 
-        withBlockEntityDo(level,pos, IElectric::onPlaced);
-
-        for(Direction direction : Direction.values()){
-            if(level.getBlockEntity(pos.relative(direction)) instanceof IElectric be){
-             be.onPlaced();
-            }
-        }
-
         return InteractionResult.SUCCESS;
     }
 
@@ -139,7 +131,7 @@ public class NeonTubeBlock extends PipeBlock implements IBE<NeonTubeBlockEntity>
 					 level.setBlockAndUpdate(pos.relative(facing), neighbourState.setValue(PipeBlock.PROPERTY_BY_DIRECTION.get(facing.getOpposite()), true));
 				 }
 			}
-		withBlockEntityDo(level,pos, IElectric::onPlaced);
+		
         super.onPlace(state, level, pos, oldState, movedByPiston);
     }
 	

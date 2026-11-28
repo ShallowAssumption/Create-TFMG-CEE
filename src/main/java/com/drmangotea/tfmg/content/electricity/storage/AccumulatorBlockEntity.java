@@ -9,8 +9,7 @@ package com.drmangotea.tfmg.content.electricity.storage;
 
 import com.drmangotea.tfmg.base.lang.TFMGTexts;
 import com.drmangotea.tfmg.config.TFMGConfigs;
-import com.drmangotea.tfmg.content.electricity.base.ElectricBlockEntity;
-import com.drmangotea.tfmg.registry.TFMGBlockEntities;
+import com.drmangotea.tfmg.content.electricity.base.CEEElectricBlockEntity;
 import com.drmangotea.tfmg.registry.TFMGDataComponents;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -20,17 +19,13 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
-import net.neoforged.neoforge.capabilities.Capabilities;
-import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
-import net.neoforged.neoforge.energy.IEnergyStorage;
 
 import java.util.List;
 
 import static net.minecraft.world.level.block.DirectionalBlock.FACING;
 
-public class AccumulatorBlockEntity extends ElectricBlockEntity {
+public class AccumulatorBlockEntity extends CEEElectricBlockEntity {
     public TFMGForgeEnergyStorage energy = createEnergyStorage(1);
-    private IEnergyStorage energyCapability;
     public int length = 1;
     boolean refreshNextTick = true;
     public BlockPos controller = getBlockPos();
@@ -39,16 +34,6 @@ public class AccumulatorBlockEntity extends ElectricBlockEntity {
 
     public AccumulatorBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState state) {
         super(type, pos, state);
-        energyCapability = energy;
-
-    }
-
-    public static void registerCapabilities(RegisterCapabilitiesEvent event) {
-        event.registerBlockEntity(
-                Capabilities.EnergyStorage.BLOCK,
-                TFMGBlockEntities.ACCUMULATOR.get(),
-                (be, context) -> be.energyCapability
-        );
     }
 
     @Override
@@ -56,6 +41,11 @@ public class AccumulatorBlockEntity extends ElectricBlockEntity {
         super.lazyTick();
         neighbourChanged();
     }
+	
+	@Override
+	public boolean isOperational() {
+		return false;
+	}
 
     public void neighbourChanged() {
         if (level == null) return;
@@ -82,9 +72,7 @@ public class AccumulatorBlockEntity extends ElectricBlockEntity {
         refreshController();
     }
 
-    @Override
     public void onPlaced() {
-        super.onPlaced();
         refreshController();
     }
 
@@ -139,23 +127,19 @@ public class AccumulatorBlockEntity extends ElectricBlockEntity {
             energy = createEnergyStorage(length);
             energy.setEnergy(Math.min(oldEnergy, energy.getMaxEnergyStored() * length));
             refreshCapability();
-            updateNextTick();
             for (int i = 1; i < length; i++) {
                 BlockPos pos = getBlockPos().relative(getBlockState().getValue(FACING).getOpposite(), i);
                 if (level.getBlockEntity(pos) instanceof AccumulatorBlockEntity be) {
                     be.refreshCapability();
-                    be.sendStuff();
+                    be.sendData();
                 }
             }
-            sendStuff();
+			sendData();
         }
     }
 
     public void refreshCapability() {
         if (level == null) return;
-        if (level.getBlockEntity(controller) instanceof AccumulatorBlockEntity be) {
-            energyCapability = be.energy;
-        } else energyCapability = energy;
         invalidateCapabilities();
     }
 
@@ -167,18 +151,14 @@ public class AccumulatorBlockEntity extends ElectricBlockEntity {
         return new TFMGForgeEnergyStorage(getMaxCapacity(), 2500000) {
             @Override
             public void onEnergyChanged(int amount, int oldAmount) {
-
-                if ((oldAmount == 0 && amount > 0) || (this.energy == 0)) {
-                    updateNextTick();
-                }
-                sendStuff();
+                sendData();
             }
         };
     }
 
     public void setCapacity(ItemStack stack) {
-        if (stack.get(TFMGDataComponents.ACCUMULATOR_STORAGE) != null)
-            energy.setEnergy(stack.get(TFMGDataComponents.ACCUMULATOR_STORAGE));
+		var zappy = stack.get(TFMGDataComponents.ACCUMULATOR_STORAGE);
+        if (zappy != null) energy.setEnergy(zappy);
     }
 
     protected void analogSignalChanged() {
@@ -197,18 +177,13 @@ public class AccumulatorBlockEntity extends ElectricBlockEntity {
 
         }
 
-        updateNextTick();
-
         signal = newSignal;
     }
 
     @Override
     public void tick() {
         super.tick();
-       // if (signalChanged) {
-       //     signalChanged = false;
-       //     analogSignalChanged();
-       // }
+		
         if (!isController())
             return;
 
@@ -216,22 +191,7 @@ public class AccumulatorBlockEntity extends ElectricBlockEntity {
             refreshMultiblock();
             refreshNextTick = false;
         }
-
-       // if (getData().getVoltage() > TFMGConfigs.common().machines.accumulatorVoltage.get() * length) {
-       //     energy.receiveEnergy((int) (getChargingRate() / TFMGConfigs.common().machines.FEtoWattTickConversionRate.get()), false);
-//
-       //     return;
-       // }
-       // if (canPower()) {
-//
-       //     int energyToExtract = data.networkPowerGeneration == 0 ? getNetworkPowerUsage() : (int) Math.max(0, Math.max(((float) powerGeneration() / (float) data.networkPowerGeneration) * (float) getNetworkPowerUsage(), 0));
-       //     energyToExtract /= TFMGConfigs.common().machines.FEtoWattTickConversionRate.get();
-       //     energy.extractEnergy(Math.max(energyToExtract, 1), false);
-       //     if (energy.getEnergyStored() == 0)
-       //         updateNextTick();
-       // }
-
-    }
+	}
 
     @Override
     protected void write(CompoundTag compound, HolderLookup.Provider registries, boolean clientPacket) {
@@ -318,7 +278,6 @@ public class AccumulatorBlockEntity extends ElectricBlockEntity {
    // }
 
 
-    @Override
     public boolean hasElectricitySlot(Direction direction) {
         return false;
     }

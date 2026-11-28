@@ -48,7 +48,6 @@ import net.minecraft.server.level.ChunkHolder;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.level.chunk.LevelChunk;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
@@ -67,14 +66,10 @@ import java.util.List;
 public class TFMGCommonEvents {
     @SubscribeEvent
     public static void onUnloadWorld(LevelEvent.Unload event) {
-        LevelAccessor world = event.getLevel();
-        TFMG.NETWORK_MANAGER.onUnloadWorld(world);
     }
 
     @SubscribeEvent
     public static void onLoadWorld(LevelEvent.Load event) {
-        LevelAccessor world = event.getLevel();
-        TFMG.NETWORK_MANAGER.onLoadWorld(world);
     }
 
     @SubscribeEvent
@@ -101,7 +96,7 @@ public class TFMGCommonEvents {
             CastingBasinBlockEntity.registerCapabilities(event);
             FireboxBlockEntity.registerCapabilities(event);
             DistillationControllerBlockEntity.registerCapabilities(event);
-            AccumulatorBlockEntity.registerCapabilities(event);
+            //AccumulatorBlockEntity.registerCapabilities(event);
             SteelTankBlockEntity.registerCapabilities(event);
             TFMGFluidTankBlockEntity.registerCapabilities(event);
             VatBlockEntity.registerCapabilities(event);

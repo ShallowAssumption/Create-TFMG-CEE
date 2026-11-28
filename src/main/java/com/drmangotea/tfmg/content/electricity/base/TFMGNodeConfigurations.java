@@ -1,4 +1,4 @@
-package com.drmangotea.tfmg.content.electricity.cee_base;
+package com.drmangotea.tfmg.content.electricity.base;
 
 import com.george_vi.electroenergetics.foundation.nodes.NodeConfigurator;
 

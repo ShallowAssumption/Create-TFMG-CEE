@@ -11,7 +11,6 @@ import com.drmangotea.tfmg.base.*;
 import com.drmangotea.tfmg.base.fluid.TFMGFluidInteractions;
 import com.drmangotea.tfmg.config.TFMGConfigs;
 import com.drmangotea.tfmg.content.decoration.pipes.TFMGPipes;
-import com.drmangotea.tfmg.content.electricity.base.ElectricNetworkManager;
 import com.drmangotea.tfmg.base.fire.TFMGColoredFires;
 import com.drmangotea.tfmg.content.world.LevelDataHandler;
 import com.drmangotea.tfmg.datagen.TFMGDatagen;
@@ -48,7 +47,6 @@ public class TFMG {
      */
     public static final Random RANDOM = new Random();
     public static final String MOD_ID = "tfmg";
-    public static final ElectricNetworkManager NETWORK_MANAGER = new ElectricNetworkManager();
     public static final Logger LOGGER = LogUtils.getLogger();
 
     public static final TFMGRegistrate REGISTRATE = TFMGRegistrate.create(MOD_ID)

@@ -8,7 +8,7 @@
 package com.drmangotea.tfmg.content.machinery.vat.freezer;
 
 import com.drmangotea.tfmg.base.annotation.NothingNullByDefault;
-import com.drmangotea.tfmg.content.electricity.cee_base.blocks.TFMGDeviceBlock;
+import com.drmangotea.tfmg.content.electricity.base.blocks.TFMGDeviceBlock;
 import com.drmangotea.tfmg.registry.TFMGBlockEntities;
 import com.drmangotea.tfmg.registry.TFMGSimulatedDevices;
 import com.george_vi.electroenergetics.devices.device.SimulatedDeviceType;
@@ -22,7 +22,7 @@ import net.minecraft.world.phys.Vec3;
 
 import java.util.Map;
 
-import static com.drmangotea.tfmg.content.electricity.cee_base.TFMGNodeConfigurations.TWO_NODES_ON_FACE;
+import static com.drmangotea.tfmg.content.electricity.base.TFMGNodeConfigurations.TWO_NODES_ON_FACE;
 
 @NothingNullByDefault
 public class FreezerBlock extends TFMGDeviceBlock<FreezerDevice, FreezerBlockEntity> {

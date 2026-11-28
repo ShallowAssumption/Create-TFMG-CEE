@@ -20,7 +20,6 @@ public class TFMGEngineUpgrades {
 
     public static final EngineUpgradeEntry<TurboUpgradeData> TURBO = register("turbo", TurboUpgradeData::new);
     public static final EngineUpgradeEntry<GoldenTurboUpgradeData> GOLDEN_TURBO = register("golden_turbo", GoldenTurboUpgradeData::new);
-    public static final EngineUpgradeEntry<GeneratorEngineUpgrade> GENERATOR = register("generator", GeneratorEngineUpgrade::new);
     public static final EngineUpgradeEntry<EnginePipingUpgrade> PIPING = register("piping", EnginePipingUpgrade::new);
 
     private static <T extends EngineUpgrade> EngineUpgradeEntry<T> register(String name, Function<ResourceLocation, T> factory) {

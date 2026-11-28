@@ -1,4 +1,4 @@
-package com.drmangotea.tfmg.content.electricity.cee_base.blocks;
+package com.drmangotea.tfmg.content.electricity.base.blocks;
 
 import com.drmangotea.tfmg.base.annotation.NothingNullByDefault;
 import com.drmangotea.tfmg.base.blocks.TFMGDirectionalBlock;
@@ -25,8 +25,8 @@ import java.util.ArrayList;
 import java.util.List;
 
 @NothingNullByDefault
-public abstract class TFMGDirectionalDeviceBlock<T extends SimulatedDevice, R extends BlockEntity> extends TFMGDirectionalBlock implements ElectricalDeviceBlock<T>, IBE<R>, IWrenchable {
-	public TFMGDirectionalDeviceBlock(Properties properties) { super(properties); }
+public abstract class TFMGDeviceBlock<T extends SimulatedDevice, R extends BlockEntity> extends TFMGDirectionalBlock implements ElectricalDeviceBlock<T>, IBE<R>, IWrenchable {
+	public TFMGDeviceBlock(Properties properties) { super(properties); }
 	
 	public void onPlace(BlockState state, Level level, BlockPos pos, BlockState oldState, boolean movedByPiston) {
 		super.onPlace(state, level, pos, oldState, movedByPiston);

@@ -7,7 +7,7 @@
 
 package com.drmangotea.tfmg.content.electricity.lights.neon_tube;
 
-import com.drmangotea.tfmg.content.electricity.base.ElectricBlockEntity;
+import com.drmangotea.tfmg.content.electricity.base.CEEElectricBlockEntity;
 import net.createmod.catnip.animation.LerpedFloat;
 import net.createmod.catnip.nbt.NBTHelper;
 import net.minecraft.core.BlockPos;
@@ -21,7 +21,7 @@ import net.minecraft.world.level.block.state.BlockState;
 
 import static com.drmangotea.tfmg.content.electricity.lights.LightBulbBlock.LIGHT;
 
-public class NeonTubeBlockEntity extends ElectricBlockEntity {
+public class NeonTubeBlockEntity extends CEEElectricBlockEntity {
     public DyeColor color = DyeColor.WHITE;
     public LerpedFloat glow = LerpedFloat.linear();
 
@@ -29,7 +29,6 @@ public class NeonTubeBlockEntity extends ElectricBlockEntity {
         super(type, pos, state);
     }
 
-    @Override
     public int getMaxCurrent() {
         return 1;
     }
@@ -39,7 +38,7 @@ public class NeonTubeBlockEntity extends ElectricBlockEntity {
         super.tick();
 		glow.chase(getPowerUsage()*1.5, 0.4, LerpedFloat.Chaser.EXP);
 		glow.tickChaser();
-		int light = Math.min(getData().getVoltage() / 10, 15);
+		int light = (int) Math.min(voltage / 10, 15);
 		if (light != getBlockState().getValue(LIGHT) && level != null)
 			level.setBlock(getBlockPos(), getBlockState().setValue(LIGHT, light), 2);
     }
@@ -62,12 +61,16 @@ public class NeonTubeBlockEntity extends ElectricBlockEntity {
         this.color = color;
         notifyUpdate();
     }
-    @Override
+	
+	@Override
+	public boolean isOperational() {
+		return false;
+	}
+	
     public boolean hasElectricitySlot(Direction direction) {
         return getBlockState().getValue(PipeBlock.PROPERTY_BY_DIRECTION.get(direction));
     }
 
-    @Override
     public float resistance() {
         return 200;
     }

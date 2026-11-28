@@ -9,7 +9,7 @@ package com.drmangotea.tfmg.content.electricity.utilities.traffic_light;
 
 import com.drmangotea.tfmg.base.TFMGShapes;
 import com.drmangotea.tfmg.base.annotation.NothingNullByDefault;
-import com.drmangotea.tfmg.content.electricity.cee_base.blocks.TFMGHorizontalDirectionalDeviceBlock;
+import com.drmangotea.tfmg.content.electricity.base.blocks.TFMGHorizontalDirectionalDeviceBlock;
 import com.drmangotea.tfmg.registry.TFMGBlockEntities;
 import com.drmangotea.tfmg.registry.TFMGSimulatedDevices;
 import com.george_vi.electroenergetics.devices.device.SimulatedDeviceType;
@@ -26,7 +26,7 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 
 import java.util.Map;
 
-import static com.drmangotea.tfmg.content.electricity.cee_base.TFMGNodeConfigurations.LIGHT;
+import static com.drmangotea.tfmg.content.electricity.base.TFMGNodeConfigurations.LIGHT;
 
 @NothingNullByDefault
 public class TrafficLightBlock extends TFMGHorizontalDirectionalDeviceBlock<TrafficLightDevice, TrafficLightBlockEntity> {

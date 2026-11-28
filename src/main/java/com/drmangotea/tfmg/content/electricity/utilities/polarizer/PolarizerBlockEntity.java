@@ -8,7 +8,7 @@
 package com.drmangotea.tfmg.content.electricity.utilities.polarizer;
 
 import com.drmangotea.tfmg.base.lang.TFMGTexts;
-import com.drmangotea.tfmg.content.electricity.cee_base.CEEElectricBlockEntity;
+import com.drmangotea.tfmg.content.electricity.base.CEEElectricBlockEntity;
 import com.drmangotea.tfmg.recipes.PolarizingRecipe;
 import com.drmangotea.tfmg.registry.TFMGBlockEntities;
 import com.simibubi.create.foundation.item.ItemHelper;

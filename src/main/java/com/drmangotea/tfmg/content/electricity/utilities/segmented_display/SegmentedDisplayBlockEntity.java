@@ -7,7 +7,7 @@
 
 package com.drmangotea.tfmg.content.electricity.utilities.segmented_display;
 
-import com.drmangotea.tfmg.content.electricity.base.ElectricBlockEntity;
+import com.drmangotea.tfmg.content.electricity.base.CEEElectricBlockEntity;
 import com.simibubi.create.content.redstone.displayLink.DisplayLinkBlock;
 import com.simibubi.create.foundation.utility.DynamicComponent;
 import net.createmod.catnip.data.Couple;
@@ -28,7 +28,7 @@ import java.util.Optional;
 import static net.minecraft.world.level.block.HorizontalDirectionalBlock.FACING;
 
 @SuppressWarnings("OptionalUsedAsFieldOrParameterType")
-public class SegmentedDisplayBlockEntity extends ElectricBlockEntity {
+public class SegmentedDisplayBlockEntity extends CEEElectricBlockEntity {
     private Optional<DynamicComponent> customText;
     private Couple<String> displayedStrings;
     public Couple<List<Integer>> segmentsToRender = clearSegments();
@@ -50,7 +50,6 @@ public class SegmentedDisplayBlockEntity extends ElectricBlockEntity {
         notifyUpdate();
     }
 
-    @Override
     public float resistance() {
         return 100;
     }
@@ -58,12 +57,17 @@ public class SegmentedDisplayBlockEntity extends ElectricBlockEntity {
     @Override
     public void lazyTick() {
         super.lazyTick();
-        if (getPowerUsage() < 5 || !canWork()) {
+        if (getPowerUsage() < 5 || !isOperational()) {
             segmentsToRender = clearSegments();
         } else {
             segmentsToRender = getSegments();
         }
     }
+	
+	@Override
+	public boolean isOperational() {
+		return false;
+	}
 
     public void clearCustomText() {
         partIndex = 0;
@@ -109,7 +113,6 @@ public class SegmentedDisplayBlockEntity extends ElectricBlockEntity {
         notifyUpdate();
     }
 
-    @Override
     public boolean hasElectricitySlot(Direction direction) {
         return direction != getBlockState().getValue(FACING);
     }

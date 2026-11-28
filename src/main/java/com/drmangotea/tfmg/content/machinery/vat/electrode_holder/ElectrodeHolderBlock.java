@@ -9,7 +9,7 @@ package com.drmangotea.tfmg.content.machinery.vat.electrode_holder;
 
 import com.drmangotea.tfmg.base.TFMGUtils;
 import com.drmangotea.tfmg.base.annotation.NothingNullByDefault;
-import com.drmangotea.tfmg.content.electricity.cee_base.blocks.TFMGDeviceBlock;
+import com.drmangotea.tfmg.content.electricity.base.blocks.TFMGDeviceBlock;
 import com.drmangotea.tfmg.content.machinery.vat.electrode_holder.electrode.Electrode;
 import com.drmangotea.tfmg.registry.TFMGBlockEntities;
 import com.drmangotea.tfmg.registry.TFMGDataComponents;
@@ -31,7 +31,7 @@ import net.minecraft.world.phys.Vec3;
 import java.util.Map;
 import java.util.concurrent.atomic.AtomicBoolean;
 
-import static com.drmangotea.tfmg.content.electricity.cee_base.TFMGNodeConfigurations.TWO_NODES_ON_FACE;
+import static com.drmangotea.tfmg.content.electricity.base.TFMGNodeConfigurations.TWO_NODES_ON_FACE;
 
 @NothingNullByDefault
 public class ElectrodeHolderBlock extends TFMGDeviceBlock<ElectrodeHolderDevice, ElectrodeHolderBlockEntity> {

@@ -31,25 +31,13 @@ public enum TFMGPackets implements BasePacketPayload.PacketTypeProvider {
     // Server to Client
     ADVANCED_POTATO_CANNON(AdvancedPotatoCannonPacket.class, AdvancedPotatoCannonPacket.STREAM_CODEC),
     QUAD_POTATO_CANNON(QuadPotatoCannonPacket.class, QuadPotatoCannonPacket.STREAM_CODEC),
-    CONNECT_NEIGHBORS(ConnectNeighborsPacket.class, ConnectNeighborsPacket.STREAM_CODEC),
-    NETWORK_UPDATE(NetworkUpdatePacket.class, NetworkUpdatePacket.STREAM_CODEC),
-    ELECTRICAL_BLOCK_FAIL(ElectricalBlockFailPacket.class, ElectricalBlockFailPacket.STREAM_CODEC),
-    CONNECTION_PACKET(ConnectionPacket.class, ConnectionPacket.STREAM_CODEC),
     VAT_EVALUATION(VatEvaluationPacket.class, VatEvaluationPacket.STREAM_CODEC),
     COKE_OVEN_PACKET(CokeOvenPacket.class, CokeOvenPacket.STREAM_CODEC),
     DISTILLATION_PACKET(DistillationTowerPacket.class, DistillationTowerPacket.STREAM_CODEC),
-    UPDATE_IN_FRONT_PACKET(UpdateInFrontPacket.class, UpdateInFrontPacket.STREAM_CODEC),
-    //TRANSMISSION_REMOVE(TransmissionRemovePacket.class, TransmissionRemovePacket.STREAM_CODEC),
     ELECTRICITY_SPARK_EFFECT(ElectricitySparkPacket.class, ElectricitySparkPacket.STREAM_CODEC),
     ENGINE_FUELS(EngineFuelsRecipe.SyncPacket.class, EngineFuelsRecipe.SyncPacket.STREAM_CODEC),
 
-
     // Client to Server
-    //ENGINE_CONTROLLER_INPUT(EngineControllerInputPacket.class, EngineControllerInputPacket.STREAM_CODEC),
-   // ENGINE_CONTROLLER_BIND(EngineControllerBindPacket.class, EngineControllerBindPacket::new, PLAY_TO_SERVER),
-    //ENGINE_TRANSMISSION_PACKET(TransmissionShiftPacket.class, TransmissionShiftPacket.STREAM_CODEC),
-    //ENGINE_CONTROLLER_STOP_CONTROL(EngineControllerStopControllerPacket.class, EngineControllerStopControllerPacket.STREAM_CODEC),
-    //ENGINE_START(EngineStartPacket.class, EngineStartPacket.STREAM_CODEC),
     ;
 
 

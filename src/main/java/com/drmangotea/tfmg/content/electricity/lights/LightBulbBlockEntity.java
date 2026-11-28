@@ -7,7 +7,7 @@
 
 package com.drmangotea.tfmg.content.electricity.lights;
 
-import com.drmangotea.tfmg.content.electricity.cee_base.CEEElectricBlockEntity;
+import com.drmangotea.tfmg.content.electricity.base.CEEElectricBlockEntity;
 import net.createmod.catnip.animation.LerpedFloat;
 import net.createmod.catnip.nbt.NBTHelper;
 import net.minecraft.core.BlockPos;

@@ -116,7 +116,6 @@ public class LargeSwitchBlock extends HorizontalKineticBlock implements IBE<Larg
 
     @Override
     public void onPlace(BlockState pState, Level level, BlockPos pos, BlockState pOldState, boolean pIsMoving) {
-        withBlockEntityDo(level, pos, IElectric::onPlaced);
     }
 
     @Override
