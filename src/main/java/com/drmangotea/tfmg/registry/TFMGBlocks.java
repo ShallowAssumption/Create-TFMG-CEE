@@ -35,8 +35,6 @@ import com.drmangotea.tfmg.content.electricity.lights.LightBulbBlock;
 import com.drmangotea.tfmg.content.electricity.lights.neon_tube.NeonTubeBlock;
 import com.drmangotea.tfmg.content.electricity.network.large_switch.LargeSwitchBlock;
 import com.drmangotea.tfmg.content.electricity.network.large_switch.LargeSwitchGenerator;
-import com.drmangotea.tfmg.content.electricity.network.transformer.large.LargeCoilBlock;
-import com.drmangotea.tfmg.content.electricity.network.transformer.large.LargeElectromagneticCoilItem;
 import com.drmangotea.tfmg.content.electricity.storage.AccumulatorBlock;
 import com.drmangotea.tfmg.content.electricity.storage.AccumulatorItem;
 import com.drmangotea.tfmg.content.electricity.storage.CapacitorCTBehavior;
@@ -1040,18 +1038,6 @@ public class TFMGBlocks {
 					.transform(displaySource(TFMGDisplaySources.SEGMENTED_DISPLAY))
 					.transform(displayTarget(TFMGDisplayTargets.SEGMENTED_DISPLAY))
                     .item().transform(customItemModel())
-                    .register();
-	
-
-    public static final BlockEntry<LargeCoilBlock> LARGE_COIL =
-            REGISTRATE.block("large_coil", LargeCoilBlock::new)
-                    .initialProperties(SharedProperties::softMetal)
-                    .transform(pickaxeOnly())
-                    .blockstate((ctx, prov) -> prov.simpleBlock(ctx.getEntry(), AssetLookup.partialBaseModel(ctx, prov)))
-                    .properties(BlockBehaviour.Properties::noOcclusion)
-                    .item(LargeElectromagneticCoilItem::new)
-					.tag(Items.WINDABLE.tag)
-                    .transform(customItemModel())
                     .register();
 
     //------------------EXHAUST/WASTE_REMOVAL------------------//

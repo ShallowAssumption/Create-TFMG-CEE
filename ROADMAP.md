@@ -2,6 +2,7 @@
 Crossed out features are features that have been removed due to overlap, or lack of functionality, usually due to other removals.
 
 - [X] ~~Cables~~
+- [ ] Spools
 - [ ] Electronics
   - [X] ~~Configuration Wrench~~
   - [X] ~~Generators~~

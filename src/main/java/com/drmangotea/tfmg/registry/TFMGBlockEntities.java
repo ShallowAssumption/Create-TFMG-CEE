@@ -33,7 +33,6 @@ import com.drmangotea.tfmg.content.electricity.lights.variants.ModernLightRender
 import com.drmangotea.tfmg.content.electricity.network.large_switch.LargeSwitchBlockEntity;
 import com.drmangotea.tfmg.content.electricity.network.large_switch.LargeSwitchRenderer;
 import com.drmangotea.tfmg.content.electricity.network.large_switch.LargeSwitchVisual;
-import com.drmangotea.tfmg.content.electricity.network.transformer.large.LargeCoilBlockEntity;
 import com.drmangotea.tfmg.content.electricity.storage.AccumulatorBlockEntity;
 import com.drmangotea.tfmg.content.electricity.utilities.polarizer.PolarizerBlockEntity;
 import com.drmangotea.tfmg.content.electricity.utilities.polarizer.PolarizerRenderer;
@@ -220,12 +219,6 @@ public class TFMGBlockEntities {
             .blockEntity("accumulator", AccumulatorBlockEntity::new)
             .validBlocks(TFMGBlocks.ACCUMULATOR)
             .register();
-
-    public static final BlockEntityEntry<LargeCoilBlockEntity> LARGE_COIL = REGISTRATE
-            .blockEntity("large_coil", LargeCoilBlockEntity::new)
-            .validBlocks(TFMGBlocks.LARGE_COIL)
-            .register();
-
 
     public static final BlockEntityEntry<RegularEngineBlockEntity> REGULAR_ENGINE = REGISTRATE
             .blockEntity("regular_engine", RegularEngineBlockEntity::new)

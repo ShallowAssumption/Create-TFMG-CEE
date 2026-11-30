@@ -511,7 +511,7 @@ public class TFMGStandardRecipeGen extends TFMGRecipeProvider {
                     .define('R', TFMGRegistrate.getBucket("lpg"))
                     .define('P', AllBlocks.FLUID_PIPE)
                     .define('C', TFMGBlocks.COMPRESSOR)
-                    .define('W', TFMGItems.ELECTROMAGNETIC_COIL)
+                    .define('W', TFMGItems.COPPER_SPOOL)
                     .pattern("PWP")
                     .pattern("WCW")
                     .pattern("RWR")),

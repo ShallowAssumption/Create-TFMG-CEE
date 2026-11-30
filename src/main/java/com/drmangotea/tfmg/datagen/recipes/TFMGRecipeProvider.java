@@ -44,6 +44,7 @@ import java.util.List;
 import java.util.concurrent.CompletableFuture;
 
 @ParametersAreNonnullByDefault
+@SuppressWarnings("unused")
 public class TFMGRecipeProvider extends RecipeProvider {
 
     static final List<ProcessingRecipeGen<?, ?, ?>> GENERATORS = new ArrayList<>();
@@ -540,18 +541,6 @@ public class TFMGRecipeProvider extends RecipeProvider {
 
         public static TagKey<Item> zincNugget() {
             return CommonMetal.ZINC.nuggets;
-        }
-
-        public static ItemStack coil100Turns(){
-            ItemStack stack = TFMGItems.ELECTROMAGNETIC_COIL.asStack();
-            stack.set(TFMGDataComponents.COIL_TURNS, 100);
-            return stack;
-        }
-
-        public static ItemStack largeCoil100Turns(){
-            ItemStack stack = TFMGBlocks.LARGE_COIL.asStack();
-            stack.set(TFMGDataComponents.COIL_TURNS, 100);
-            return stack;
         }
     }
 
